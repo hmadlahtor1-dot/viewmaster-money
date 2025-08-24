@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ربح من المشاهدة - ViewMaster</title>
+    <link rel="stylesheet" href="../css/viewmaster.css">
+</head>
+<body>
+    <div class="container">
+        <h2>💰 ربح من المشاهدة</h2>
+        <div class="platform-icons">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="YouTube">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111819.png" alt="TikTok">
+        </div>
+        
+        <div class="links-container">
+            <div class="card">
+                <h4>🎥 فيديو YouTube</h4>
+                <p>مكافأة: 0.50 درهم</p>
+                <button onclick="viewLink('https://youtube.com/watch?v=demo')">شاهد الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewLink(url) {
+            const newWindow = window.open(url, '_blank');
+            let timer = 20;
+            const interval = setInterval(() => {
+                document.title = `انتظر ${timer} ثانية...`;
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    alert('تم إضافة 0.50 درهم لرصيدك!');
+                    document.title = 'ViewMaster - ربح من المشاهدة';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
